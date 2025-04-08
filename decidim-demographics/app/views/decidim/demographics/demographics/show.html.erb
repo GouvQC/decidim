@@ -1,0 +1,48 @@
+<% add_decidim_page_title(t("demographics", scope: "layouts.decidim.user_profile")) %>
+<% content_for(:subtitle) { t("demographics", scope: "layouts.decidim.user_profile") } %>
+
+<%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
+  <%= cell("decidim/announcement", t(".alert")) %>
+
+  <%= decidim_form_for(@form, url: demographics_engine.demographics_path, method: :put, html: { autocomplete: "on", class: "form-defaults demographics" }) do |f| %>
+    <div class="form__wrapper pt-0">
+      <%# i18n-tasks-use t('.genders.man') %>
+      <%# i18n-tasks-use t('.genders.no_answer_preferred') %>
+      <%# i18n-tasks-use t('.genders.non_binary') %>
+      <%# i18n-tasks-use t('.genders.woman') %>
+      <%= f.collection_select(
+            :gender,
+            Decidim::Demographics::Demographic::AVAILABLE_GENDERS,
+            :to_s,
+            ->(gender) { t(".genders.#{gender}") },
+            prompt: t(".gender_prompt")
+          ) %>
+
+      <%# i18n-tasks-use t('.age.15-24') %>
+      <%# i18n-tasks-use t('.age.25-39') %>
+      <%# i18n-tasks-use t('.age.40-54') %>
+      <%# i18n-tasks-use t('.age.55-69') %>
+      <%# i18n-tasks-use t('.age.70+') %>
+      <%# i18n-tasks-use t('.age.no_answer_preferred') %>
+      <%= f.collection_select(
+            :age,
+            Decidim::Demographics::Demographic::AGE_GROUPS,
+            :to_s,
+            ->(age) { t(".age.#{age}") },
+            prompt: t(".age_prompt")
+          ) %>
+
+      <%= f.text_field :zip, autocomplete: "zip" %>
+
+      <div class="form__wrapper-block flex-col-reverse md:flex-row justify-between">
+        <%= f.submit t("update_account", scope:"decidim.account.show"), class: "button button__sm md:button__lg button__secondary ml-auto !ml-0" %>
+
+        <%= link_to t(".destroy.button"),
+                    demographics_engine.demographics_path,
+                    method: :delete,
+                    class: "button button__sm md:button__lg button__tertiary ml-auto !ml-0 alert",
+                    data: { confirm: t(".destroy.confirm") } %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
