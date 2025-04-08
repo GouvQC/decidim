@@ -1,0 +1,8 @@
+
+<div class="flex justify-between">
+  <div class="w-2/3">
+    <%= admin_tabs(:admin_demographics_menu).render %>
+  </div>
+
+  <%= yield if block_given? %>
+</div>

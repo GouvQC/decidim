@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-# require "decidim/demographics/admin"
+require "decidim/demographics/admin"
 # require "decidim/demographics/api"
 require "decidim/demographics/engine"
-# require "decidim/demographics/admin_engine"
+require "decidim/demographics/admin_engine"
 
 module Decidim
   # This namespace holds the logic of the `Demographics` component. This component

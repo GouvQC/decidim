@@ -1,7 +1,14 @@
 ---
 en:
+
   decidim:
     demographics:
+      admin:
+        settings:
+          demographics:
+            edit:
+              collect_data: Collect data
+              title: Demographics Settings
       data:
         destroy:
           success: Your donated data has been successful removed

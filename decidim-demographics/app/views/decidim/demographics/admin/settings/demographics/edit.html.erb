@@ -1,0 +1,27 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render "decidim/demographics/admin/demographics/tabs_menu" do %>
+  <%= button_tag t("save", scope: "decidim.forms.admin.questionnaires.edit"), class: "button button__xs button__secondary h-8", form: "survey-form" %>
+<% end %>
+
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= t(".title") %>
+  </h1>
+</div>
+
+<div class="item__edit item__edit-1col">
+  <div class="item__edit-form">
+    <%= decidim_form_for(@form, url: settings_demographics_path, html: { id: "survey-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
+      <div class="form__wrapper">
+        <div class="card pt-4">
+          <div class="card-section">
+            <div class="row column">
+              <%= form.check_box :collect_data, label: t(".collect_data"), aria: { label: :collect_data } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
