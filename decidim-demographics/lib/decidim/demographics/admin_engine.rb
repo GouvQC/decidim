@@ -12,19 +12,23 @@ module Decidim
       paths["lib/tasks"] = nil
 
       routes do
-        resources :demographics do
+        resources :demographics, only: [:index] do
           collection do
-            namespace :questions do
-              get :edit_questions
-              patch :update_questions
-              get :edit
-              patch :update
+            resource :questions, only: [:edit_questions, :update_questions] do
+              collection do
+                get :edit_questions
+                patch :update_questions
+              end
             end
 
-            namespace :settings do
-              get :edit
-              patch :update
+            resource :settings, only: [:show, :update]
+
+            resources :responses, only: [:index, :show] do
+              member do
+                get :export_response
+              end
             end
+            resources :publish_responses, only: [:index, :update, :destroy]
           end
         end
       end
@@ -38,8 +42,8 @@ module Decidim
       initializer "decidim_admin_demographics.user_menu" do
         Decidim.menu :admin_settings_menu do |menu|
           menu.add_item :demographics,
-                        I18n.t("menu.demographics", scope: "decidim.admin"),
-                        decidim_admin_demographics.edit_settings_demographics_path,
+                        I18n.t("title", scope: "decidim.demographics.admin"),
+                        decidim_admin_demographics.settings_path,
                         position: 1.8,
                         icon_name: "team-line",
                         if: allowed_to?(:update, :organization, organization: current_organization)
@@ -48,25 +52,20 @@ module Decidim
 
       initializer "decidim_admin_demographics.menu" do
         Decidim.menu :admin_demographics_menu do |menu|
-          responses_count = @survey.nil? ? 0 : Decidim::Forms::QuestionnaireParticipants.new(@survey.questionnaire).count_participants
-          responses_caption = I18n.t("responses", scope: "decidim.admin.menu.surveys_menu")
-          responses_caption += content_tag(:span, responses_count, class: "component-counter")
-
-          menu.add_item :survey_settings_edit,
-                        I18n.t("settings", scope: "decidim.admin.menu.surveys_menu"),
-                        decidim_admin_demographics.edit_settings_demographics_path,
+          menu.add_item :demographics_settings_edit,
+                        I18n.t("settings", scope: "decidim.demographics.admin.demographics_menu"),
+                        decidim_admin_demographics.settings_path,
                         icon_name: "settings-4-line"
 
-          menu.add_item :survey_questions_edit,
-                        I18n.t("questions", scope: "decidim.admin.menu.surveys_menu"),
-                        decidim_admin_demographics.edit_settings_demographics_path,
+          menu.add_item :demographics_questions_edit,
+                        I18n.t("questions", scope: "decidim.demographics.admin.demographics_menu"),
+                        decidim_admin_demographics.edit_questions_questions_path,
                         icon_name: "question-answer-line"
 
-          # menu.add_item :survey_responses_view,
-          #               responses_caption.html_safe,
-          #               @survey.nil? ? "#" : Decidim::EngineRouter.admin_proxy(@survey.component).survey_responses_path(@survey),
-          #               icon_name: "draft-line"
-
+          menu.add_item :demographics_responses_view,
+                        I18n.t("responses", scope: "decidim.demographics.admin.demographics_menu"),
+                        decidim_admin_demographics.responses_path,
+                        icon_name: "draft-line"
         end
       end
 

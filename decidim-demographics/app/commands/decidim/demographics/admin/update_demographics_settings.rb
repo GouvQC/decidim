@@ -3,7 +3,6 @@
 module Decidim
   module Demographics
     module Admin
-
       class UpdateDemographicsSettings < Decidim::Command
         # Initializes a UpdateSurveySettings Command.
         #
@@ -31,7 +30,6 @@ module Decidim
           broadcast(:ok)
         end
 
-
         private
 
         def demographic
@@ -42,7 +40,6 @@ module Decidim
           demographic.update!(collect_data: form.collect_data)
         end
       end
-
     end
   end
 end

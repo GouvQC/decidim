@@ -13,21 +13,27 @@ module Decidim
                              ::Decidim::Demographics::Admin::Permissions,
                              ::Decidim::Admin::Permissions)
 
-
         layout "decidim/admin/settings"
 
         add_breadcrumb_item_from_menu :admin_settings_menu
 
-        def index
+        private
 
+        def questionnaire
+          @questionnaire ||= Decidim::Forms::Questionnaire.where(questionnaire_for:).first_or_create
         end
 
-        private
+        def questionnaire_for
+          demographic
+        end
 
         def permission_class_chain
           ::Decidim.permissions_registry.chain_for(::Decidim::Demographics::Admin::ApplicationController)
         end
 
+        def demographic
+          @demographic ||= Decidim::Demographics::Demographic.where(organization: current_organization).first_or_create!
+        end
       end
     end
   end

@@ -1,0 +1,44 @@
+# frozen_string_literal: true
+
+module Decidim
+  module Demographics
+    module Admin
+      class QuestionsController < Admin::ApplicationController
+        include Decidim::Forms::Admin::Concerns::HasQuestionnaire
+        include Decidim::Forms::Admin::Concerns::HasQuestionnaireResponsesUrlHelper
+
+        def edit_questions_template
+          "decidim/demographics/admin/questions/edit"
+        end
+
+        def after_update_url
+          edit_questions_questions_path
+        end
+
+        def questionnaire_participants_url
+          decidim_admin_demographics.responses_path
+        end
+
+        # You can implement this method in your controller to change the URL
+        # where the questionnaire will be submitted.
+        def update_url
+          update_questions_questions_path
+        end
+
+        # Returns the url to get the response options json (for the display conditions form)
+        # for the question with id = params[:id]
+        def response_options_url(_params)
+          responses_path
+        end
+
+        def questionnaire_for
+          demographic
+        end
+
+        def edit_questionnaire_title
+          t(:title, scope: "decidim.demographics.admin.questions.form")
+        end
+      end
+    end
+  end
+end

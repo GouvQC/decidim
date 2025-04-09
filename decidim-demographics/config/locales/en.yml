@@ -3,41 +3,72 @@ en:
 
   decidim:
     demographics:
-      admin:
-        settings:
-          demographics:
-            edit:
-              collect_data: Collect data
-              title: Demographics Settings
-      data:
-        destroy:
-          success: Your donated data has been successful removed
-        update:
-          error: There was an error saving demographic data
-          success: Demographic data successfully saved
       name: Demographic data donation
-  layouts:
-    decidim:
-      shared:
-        layout_center:
-          age:
-            15-24: 15-24
-            25-39: 25-39
-            40-54: 40-54
-            55-69: 55-69
-            70+: 70+
-            no_answer_preferred: Prefer not to answer
-          age_prompt: "- Please select a value -"
-          alert: By providing this information, you contribute to statistical analysis that helps improve participation quality. Your data will be aggregated and used only for research purposes.
-          destroy:
-            button: Delete my data
-            confirm: This Action cannot be undone. Are you sure you want to continue?
-          gender_prompt: "- Please select a value -"
-          genders:
-            man: Male
-            no_answer_preferred: Prefer not to answer
-            non_binary: None of the above/non-binary
-            woman: Female
-          zip: ZIP
-      user_profile:
-        demographics: Demographic data
+
+      admin:
+        responses:
+          index:
+            title: "%{total} total responses"
+        questions:
+          questions_form:
+            collapse: Collapse
+            expand: Expand
+          edit:
+            title: Edit Questions
+            add_question: Add question
+            add_separator: Add Separator
+            add_title_and_description: Add Title and description
+
+
+
+        demographics_menu:
+          responses: Responses
+          questions: Questions
+          settings: Settings
+        demographics:
+          tabs_menu:
+            publish_responses: Publish responses
+            save: Save
+        settings:
+          update:
+            success: Demographic data successfully saved
+            invalid: There was an error saving demographic data
+          show:
+            collect_data: Collect data
+            title:  Demographics Settings
+        title: Demographics Settings
+
+#  decidim:
+#
+#      data:
+#        destroy:
+#          success: Your donated data has been successful removed
+#        update:
+#          error: There was an error saving demographic data
+#          success:
+#      name: Demographic data donation
+#  layouts:
+#    decidim:
+#      shared:
+#        layout_center:
+#          age:
+#            15-24: 15-24
+#            25-39: 25-39
+#            40-54: 40-54
+#            55-69: 55-69
+#            70+: 70+
+#            no_answer_preferred: Prefer not to answer
+#          age_prompt: "- Please select a value -"
+#          alert: By providing this information, you contribute to statistical analysis that helps improve participation quality. Your data will be aggregated and used only for research purposes.
+#          destroy:
+#            button: Delete my data
+#            confirm: This Action cannot be undone. Are you sure you want to continue?
+#          gender_prompt: "- Please select a value -"
+#          genders:
+#            man: Male
+#            no_answer_preferred: Prefer not to answer
+#            non_binary: None of the above/non-binary
+#            woman: Female
+#          zip: ZIP
+#      user_profile:
+#        demographics: Demographic data

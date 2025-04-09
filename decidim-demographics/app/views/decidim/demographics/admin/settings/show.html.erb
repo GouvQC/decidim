@@ -1,7 +1,7 @@
 <% add_decidim_page_title(t(".title")) %>
 
 <%= render "decidim/demographics/admin/demographics/tabs_menu" do %>
-  <%= button_tag t("save", scope: "decidim.forms.admin.questionnaires.edit"), class: "button button__xs button__secondary h-8", form: "survey-form" %>
+  <%= button_tag t(".save"), class: "button button__xs button__secondary h-8", form: "survey-form" %>
 <% end %>
 
 <div class="item_show__header">
@@ -12,7 +12,7 @@
 
 <div class="item__edit item__edit-1col">
   <div class="item__edit-form">
-    <%= decidim_form_for(@form, url: settings_demographics_path, html: { id: "survey-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
+    <%= decidim_form_for(@form, url: decidim_admin_demographics.settings_path, html: { id: "survey-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
       <div class="form__wrapper">
         <div class="card pt-4">
           <div class="card-section">

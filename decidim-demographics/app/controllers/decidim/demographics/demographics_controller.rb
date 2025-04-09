@@ -3,46 +3,40 @@
 module Decidim
   module Demographics
     class DemographicsController < Decidim::Demographics::ApplicationController
+      # i18n-tasks-use t('decidim.surveys.surveys.response.invalid')
+      # i18n-tasks-use t('decidim.surveys.surveys.response.spam_detected')
+      # i18n-tasks-use t('decidim.surveys.surveys.response.success')
+      include Decidim::Forms::Concerns::HasQuestionnaire
       include Decidim::UserProfile
 
       def show
-        enforce_permission_to :update, :user, current_user: current_user
+        @form = form(Decidim::Forms::QuestionnaireForm).from_model(questionnaire)
+        @form.add_responses!(questionnaire:, session_token:, ip_hash:)
+        @form.allow_editing_responses = true
 
-        @form = demographics_form.from_model(demographics_data)
+        render template: "decidim/demographics/demographics/show"
       end
 
-      def update
-        enforce_permission_to :update, :user, current_user: current_user
+      private
 
-        @form = demographics_form.from_params(params)
-
-        Decidim::Demographics::RegisterDemographicsData.call(demographics_data, @form) do
-          on(:ok) do
-            flash[:notice] = t("data.update.success", scope: "decidim.demographics")
-            redirect_to demographics_engine.demographics_path
-          end
-          on(:invalid) do
-            flash.now[:alert] = I18n.t("data.update.error", scope: "decidim.demographics")
-            redirect_to demographics_engine.demographics_path
-          end
-        end
+      def form_path
+        "/"
       end
 
-      def destroy
-        enforce_permission_to :update, :user, current_user: current_user
-
-        flash[:notice] = t("data.destroy.success", scope: "decidim.demographics") if demographics_data.destroy
-        redirect_to demographics_engine.demographics_path
+      def update_url
+        "/"
       end
 
-      protected
-
-      def demographics_data
-        @demographics_data || Decidim::Demographics::Demographic.where(user: current_user).first_or_initialize(data: {})
+      def allow_responses?
+        true
       end
 
-      def demographics_form
-        form(Decidim::Demographics::DemographicsForm)
+      def questionnaire_for
+        demographic
+      end
+
+      def demographic
+        @demographic ||= Decidim::Demographics::Demographic.where(organization: current_organization).first_or_create!
       end
     end
   end
