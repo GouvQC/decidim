@@ -1,16 +1,30 @@
 ---
 en:
 
+
+  layouts:
+    decidim:
+      shared:
+        layout_center:
+          alert: By providing this information, you contribute to statistical analysis that helps improve participation quality. Your data will be aggregated and used only for research purposes.
+
   decidim:
     demographics:
       name: Demographic data donation
 
       admin:
+        publish_responses:
+          index:
+            description: Description
+            title: Publish responses
+
         responses:
           index:
             title: "%{total} total responses"
         questions:
           questions_form:
+            already_responded_warning: Already answered
+
             collapse: Collapse
             expand: Expand
           edit:
@@ -59,7 +73,7 @@ en:
 #            70+: 70+
 #            no_answer_preferred: Prefer not to answer
 #          age_prompt: "- Please select a value -"
-#          alert: By providing this information, you contribute to statistical analysis that helps improve participation quality. Your data will be aggregated and used only for research purposes.
+#
 #          destroy:
 #            button: Delete my data
 #            confirm: This Action cannot be undone. Are you sure you want to continue?

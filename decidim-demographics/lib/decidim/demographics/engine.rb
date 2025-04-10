@@ -9,7 +9,11 @@ module Decidim
       isolate_namespace Decidim::Demographics
 
       routes do
-        resource :demographics, only: [:show, :destroy, :update]
+        resource :demographics, only: [:show, :respond] do
+          collection do
+            post :respond
+          end
+        end
       end
 
       initializer "decidim_demographics.register_admin" do

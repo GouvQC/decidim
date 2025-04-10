@@ -7,56 +7,9 @@
 <%= append_javascript_pack_tag "decidim_forms" %>
 
 <%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
-
-<!--  <div class="text-center py-10">-->
-    <%# if questionnaire.title.present? %>
-<!--      <h1 class="title-decorator inline-block text-left mb-12">-->
-        <%#= translated_attribute questionnaire.title %>
-<!--      </h1>-->
-    <%# end %>
-
-    <%# if questionnaire.description.present? %>
-<!--      <div class="text-left editor-content">-->
-        <%#= decidim_sanitize_editor_admin translated_attribute questionnaire.description %>
-<!--      </div>-->
-    <%# end %>
-<!--  </div>-->
-
-  <%#= render partial: "decidim/shared/component_announcement" if current_component.manifest_name == "surveys" %>
-
-  <%# unless questionnaire_for.try(:component)&.try(:published?) %>
-    <%#= cell("decidim/announcement", t("decidim.forms.questionnaires.show.questionnaire_not_published.body"), callout_class: "warning") %>
-  <%# end %>
-
   <section>
-    <%# if allow_responses? %>
-      <%# if visitor_can_respond? %>
-        <%# if visitor_already_responded? %>
-          <%# if visitor_can_edit_responses? && current_component.manifest_name == "surveys" %>
-            <%# body = t("decidim.forms.questionnaires.show.questionnaire_responded_edit.body",-->
-                        link: link_to(t("decidim.forms.questionnaires.show.questionnaire_responded_edit.edit"), edit_survey_path(questionnaire_for))-->
-            ) %>
-          <%# else %>
-            <%# body = t("decidim.forms.questionnaires.show.questionnaire_responded.body") %>
-          <%# end %>
-          <%#= cell("decidim/announcement", { title: t("decidim.forms.questionnaires.show.questionnaire_responded.title"), body: body }) %>
-        <%# else %>
-          <%# if @form.responses_by_step.flatten.empty? %>
-            <%#= cell("decidim/announcement", t("decidim.forms.questionnaires.show.empty")) %>
-          <%# else %>
-            <%= render partial: "decidim/demographics/demographics/questionnaire" %>
-          <%# end %>
-        <%# end %>
-      <%# else %>
-        <%#= render partial: "decidim/forms/questionnaires/questionnaire_readonly" %>
-      <%# end %>
-    <%# else %>
-      <%# if questionnaire_for.class.name == "Decidim::Surveys::Survey" && show_published_questions_responses? %>
-        <%#= render partial: "decidim/surveys/surveys/published_questions_responses" %>
-      <%# else %>
-        <%#= cell("decidim/announcement", { title: t("decidim.forms.questionnaires.show.questionnaire_closed.title"), body: t("decidim.forms.questionnaires.show.questionnaire_closed.body") }, callout_class: "warning") %>
-      <%# end %>
-    <%# end %>
+    <%= cell("decidim/announcement", t(".alert")) %>
+    <%= render partial: "decidim/demographics/demographics/questionnaire" %>
   </section>
 
 <% end %>

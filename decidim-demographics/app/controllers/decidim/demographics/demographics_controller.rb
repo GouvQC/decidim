@@ -9,31 +9,35 @@ module Decidim
       include Decidim::Forms::Concerns::HasQuestionnaire
       include Decidim::UserProfile
 
+      helper_method :allow_editing_responses?
+
       def show
         @form = form(Decidim::Forms::QuestionnaireForm).from_model(questionnaire)
         @form.add_responses!(questionnaire:, session_token:, ip_hash:)
         @form.allow_editing_responses = true
 
-        render template: "decidim/demographics/demographics/show"
+        render template:
+      end
+
+      def enforce_permission_to_respond_questionnaire; end
+
+      def template
+        "decidim/demographics/demographics/show"
       end
 
       private
 
-      def form_path
-        "/"
-      end
+      def allow_editing_responses? = true
 
-      def update_url
-        "/"
-      end
+      def after_response_path = demographics_path
 
-      def allow_responses?
-        true
-      end
+      def form_path = demographics_path
 
-      def questionnaire_for
-        demographic
-      end
+      def update_url = respond_demographics_path
+
+      def allow_responses? = true
+
+      def questionnaire_for = demographic
 
       def demographic
         @demographic ||= Decidim::Demographics::Demographic.where(organization: current_organization).first_or_create!

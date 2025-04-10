@@ -46,7 +46,6 @@
         <% end %>
 
         <% response_idx += 1 %>
-
       <% end %>
 
       <div class="response-questionnaire__footer">
@@ -69,7 +68,7 @@
           total_steps: @form.total_steps,
           button_disabled: false,
           form:,
-          allow_editing_responses: questionnaire_for.try(:allow_editing_responses?)
+          allow_editing_responses: allow_editing_responses?
         ) %>
       </div>
     </div>

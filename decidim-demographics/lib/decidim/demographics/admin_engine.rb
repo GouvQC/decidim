@@ -28,7 +28,7 @@ module Decidim
                 get :export_response
               end
             end
-            resources :publish_responses, only: [:index, :update, :destroy]
+            resources :publish_responses, only: [:index]
           end
         end
       end

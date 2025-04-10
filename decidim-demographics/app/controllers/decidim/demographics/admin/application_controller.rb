@@ -21,6 +21,8 @@ module Decidim
 
         def questionnaire
           @questionnaire ||= Decidim::Forms::Questionnaire.where(questionnaire_for:).first_or_create
+          @questionnaire.override_edit!
+          @questionnaire
         end
 
         def questionnaire_for
